@@ -9,42 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const userButton = document.getElementById('userButton');
-    const userDropdown = document.getElementById('userDropdown');
-
-    // Alterna dropdown ao clicar no botão
-    userButton.addEventListener('click', (e) => {
-      e.stopPropagation(); // impede propagação para o document
-      const isHidden = userDropdown.hasAttribute('hidden');
-      if (isHidden) {
-        userDropdown.removeAttribute('hidden');
-        userButton.setAttribute('aria-expanded', 'true');
-      } else {
-        userDropdown.setAttribute('hidden', '');
-        userButton.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    // Fecha ao clicar fora
-    document.addEventListener('click', () => {
-      userDropdown.setAttribute('hidden', '');
-      userButton.setAttribute('aria-expanded', 'false');
-    });
-
-    // Fecha com tecla ESC
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        userDropdown.setAttribute('hidden', '');
-        userButton.setAttribute('aria-expanded', 'false');
-      }
-    });
-  });
-</script>
 
 <body>
-
+  <!-- Navbar -->
   <header class="navbar">
     <nav class="nav-menu" aria-label="Menu principal">
       <div class="nav-left">
@@ -54,7 +21,6 @@
       <ul class="menu-list">
         <li><a href="#">Promo</a></li>
         <li><a href="#">Lançamentos</a></li>
-
         <li class="dropdown">
           <a href="#" aria-haspopup="true">Masculino ▾</a>
           <div class="dropdown-content" role="menu">
@@ -63,7 +29,6 @@
             <a href="#" role="menuitem">Jaquetas</a>
           </div>
         </li>
-
         <li><a href="#">Feminino</a></li>
         <li><a href="#">Infantil</a></li>
         <li><a href="#">Coleções</a></li>
@@ -75,10 +40,9 @@
           <span class="icon">&#9825;</span>
         </button>
 
-        <!-- Botão de usuário com dropdown -->
+        <!-- Ícone de usuário -->
         <div class="user-wrapper">
           <button id="userButton" class="icon-btn user-btn" aria-haspopup="true" aria-expanded="false" aria-controls="userDropdown" title="Conta">
-            <!-- SVG ícone de usuário (acessível) -->
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
               <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zM4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
@@ -86,18 +50,17 @@
 
           <div id="userDropdown" class="user-dropdown" role="menu" aria-labelledby="userButton" hidden>
             <a href="#entrar" role="menuitem" class="user-dropdown-item">Entrar</a>
-            <a href="#cadastrar" role="menuitem" class="user-dropdown-item">Cadastrar</a>
+            <a href="./Cadastro.html" id="abrirCadastro" role="menuitem" class="user-dropdown-item">Cadastrar</a>
           </div>
         </div>
-        
-       <!-- Carrinho -->
-        <a href="#carrinho" class="icon carrinho-link" title="Carrinho" aria-label="Carrinho de compras">
-          🛒
-        </a>
+
+        <!-- Carrinho -->
+        <a href="#carrinho" class="icon carrinho-link" title="Carrinho" aria-label="Carrinho de compras">🛒</a>
       </div>
     </nav>
   </header>
 
+  <!-- Conteúdo principal -->
   <main class="hero">
     <img src="logo2_transparente.png" alt="KALT Logo Central" class="hero-logo" />
     <h1 class="hero-title">KALT</h1>
@@ -115,5 +78,50 @@
     <p>&copy; 2025 KALT. Todos os direitos reservados.</p>
   </footer>
 
+  <!-- Scripts finais -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const userButton = document.getElementById('userButton');
+      const userDropdown = document.getElementById('userDropdown');
+      const abrirCadastro = document.getElementById('abrirCadastro');
+      const modal = document.getElementById('cadastroModal');
+      const fecharModal = document.getElementById('fecharModal');
+
+      // Dropdown toggle
+      userButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = userDropdown.hasAttribute('hidden');
+        userDropdown.toggleAttribute('hidden', !isHidden);
+        userButton.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      // Fecha dropdown ao clicar fora
+      document.addEventListener('click', () => {
+        userDropdown.setAttribute('hidden', '');
+        userButton.setAttribute('aria-expanded', 'false');
+      });
+
+      // Fecha com ESC
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          userDropdown.setAttribute('hidden', '');
+          userButton.setAttribute('aria-expanded', 'false');
+          modal.setAttribute('hidden', '');
+        }
+      });
+
+      // Abre modal de cadastro
+      abrirCadastro.addEventListener('click', (e) => {
+        e.preventDefault();
+        modal.removeAttribute('hidden');
+        userDropdown.setAttribute('hidden', '');
+      });
+
+      // Fecha modal
+      fecharModal.addEventListener('click', () => {
+        modal.setAttribute('hidden', '');
+      });
+    });
+  </script>
 </body>
 </html>
